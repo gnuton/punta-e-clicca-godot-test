@@ -39,12 +39,12 @@ jobs:
         run: godot --version
 
       - name: Import project assets
-        run: godot --headless --editor --import --quit || true
+        run: timeout 120s godot --headless --editor --import --quit || true
 
       - name: Export (release)
         run: |
           mkdir -p build/linux
-          godot --headless --verbose --export-release "${EXPORT_PRESET}" "build/linux/${EXPORT_NAME}.x86_64"
+          timeout 600s godot --headless --verbose --export-release "${EXPORT_PRESET}" "build/linux/${EXPORT_NAME}.x86_64"
 
       - name: Smoke-check output
         run: |
