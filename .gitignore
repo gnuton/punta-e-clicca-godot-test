@@ -1,0 +1,19 @@
+# Godot 4
+.godot/
+/imported/
+
+# Exports / builds
+build/
+export/
+
+# Godot import artifacts
+.import/
+*.translation
+
+# Mono
+.mono/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.tmp
