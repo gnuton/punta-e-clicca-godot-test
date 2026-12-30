@@ -1,0 +1,40 @@
+[gd_scene load_steps=2 format=3 uid="uid://chud000000001"]
+
+[ext_resource type="Script" path="res://scenes/ui/hud.gd" id="1_hud"]
+
+[node name="HUD" type="CanvasLayer"]
+script = ExtResource("1_hud")
+
+[node name="HoverLabel" type="Label" parent="."]
+offset_left = 12.0
+offset_top = 292.0
+offset_right = 628.0
+offset_bottom = 314.0
+mouse_filter = 2
+text = "Left click to interact. Right click to examine. Esc to menu."
+
+[node name="InventoryPanel" type="PanelContainer" parent="."]
+offset_left = 8.0
+offset_top = 316.0
+offset_right = 632.0
+offset_bottom = 354.0
+
+[node name="MarginContainer" type="MarginContainer" parent="InventoryPanel"]
+layout_mode = 2
+theme_override_constants/margin_left = 6
+theme_override_constants/margin_top = 4
+theme_override_constants/margin_right = 6
+theme_override_constants/margin_bottom = 4
+
+[node name="HBox" type="HBoxContainer" parent="InventoryPanel/MarginContainer"]
+layout_mode = 2
+theme_override_constants/separation = 8
+
+[node name="InventoryLabel" type="Label" parent="InventoryPanel/MarginContainer/HBox"]
+layout_mode = 2
+text = "Inventory:"
+
+[node name="InventoryBar" type="HBoxContainer" parent="InventoryPanel/MarginContainer/HBox"]
+layout_mode = 2
+size_flags_horizontal = 3
+theme_override_constants/separation = 6
